@@ -21,7 +21,8 @@ use super::markup::{InlineButton, Markup, ReplyButton, ReplyKeyboard};
 use super::registry::button_default_or_key;
 use crate::shared::utils::miniapp::{miniapp_ready, miniapp_url};
 
-const HOME_BUTTON_SPECS: [(&str, Option<&str>, Option<i64>); 13] = [
+const HOME_BUTTON_SPECS: [(&str, Option<&str>, Option<i64>); 14] = [
+    ("bt.menu_games", Some("primary"), None),
     ("bt.menu_my_services", Some("primary"), Some(5895443668663275064)),
     ("bt.menu_get_trial", None, None),
     ("bt.menu_buy_service", Some("success"), Some(5373052667671093676)),
@@ -37,7 +38,8 @@ const HOME_BUTTON_SPECS: [(&str, Option<&str>, Option<i64>); 13] = [
     ("bt.menu_miniapp", Some("primary"), None),
 ];
 
-const INLINE_CALLBACK_KEYS: [(&str, &str); 11] = [
+const INLINE_CALLBACK_KEYS: [(&str, &str); 12] = [
+    ("bt.menu_games", "games"),
     ("bt.menu_get_trial", "trial"),
     ("bt.menu_my_services", "services"),
     ("bt.menu_buy_service", "buy_service"),
@@ -203,6 +205,14 @@ async fn build_home(ctx: &Ctx, user_id: i64) -> anyhow::Result<Markup> {
         if !reply_row.is_empty() {
             reply_rows.push(reply_row);
         }
+    }
+
+    // دکمه Game همیشه به عنوان اولین دکمه در بالای منو اضافه می‌شود
+    let (game_text, game_style) = configs["bt.menu_games"].clone();
+    if inline_mode {
+        inline_rows.insert(0, vec![styled_callback_button(game_text, "home.games", game_style)]);
+    } else {
+        reply_rows.insert(0, vec![styled_reply_button(game_text, game_style)]);
     }
 
     if inline_mode {
