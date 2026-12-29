@@ -96,6 +96,7 @@
     "more": "‏و {count} یوزر دیگر"
   },
   "buttons": {
+    "bt.menu_games": "🎮 Game",
     "bt.menu_my_services": "🔑 سرویس های من",
     "bt.menu_get_trial": "🎁 دریافت تست",
     "bt.menu_buy_service": "🛍 خرید سرویس",
