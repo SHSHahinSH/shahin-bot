@@ -114,8 +114,12 @@ pub fn setup(plugin: &mut PluginContext<'_>) -> anyhow::Result<()> {
         bot_is_offline(dice_shortcut),
     )?;
     plugin.on_message(
-        MessageFilter::new().pattern(r"^/games"),
+        MessageFilter::new().pattern(r"^(/games|🎮 Game)$"),
         bot_is_offline(games_command),
+    )?;
+    plugin.on_callback(
+        CallbackFilter::new().data("home.games"),
+        debounce_callback(DEFAULT_DEBOUNCE_SECONDS, offline_callback(back_to_games)),
     )?;
     plugin.on_callback(
         CallbackFilter::new().data("back_to_games"),
